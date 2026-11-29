@@ -23,6 +23,8 @@ const offerUrls = {
 const yearReportByNumber = Object.fromEntries(
   Object.entries(monetization.yearReportUrls || {}).filter(([key, url]) => /^[1-9]$/.test(key) && httpsUrl(url))
 );
+// Xで結果をシェアしたとき、公式アカウントに「via」で通知が届くようにする（シェアしてくれた人を見つけてリポストするため）
+const X_ACCOUNT = "URASELA_info";
 const yearReportUrlFor = number => yearReportByNumber[String(number)] || offerUrls.yearReport;
 const LEVEL_CLASS = { "攻め":"peak", "追い風":"up", "整える":"steady", "休む":"rest" };
 const defaultProfile = {
@@ -695,7 +697,7 @@ app.addEventListener("click", async event => {
   else if(action==="download-year")await downloadYearCard();
   else if(action==="share-year-x"&&state.yearFortune){
     trackEvent("share",{method:"x",content_type:"year_fortune"});
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.yearFortune.shareCopy)}&url=${encodeURIComponent(`${siteUrl}/${state.yearFortune.year}/`)}`,"_blank","noopener,noreferrer");
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.yearFortune.shareCopy)}&url=${encodeURIComponent(`${siteUrl}/${state.yearFortune.year}/`)}&via=${X_ACCOUNT}`,"_blank","noopener,noreferrer");
   }
   else if(action==="answer"){
     const selected=Number(button.dataset.index);state.answers[state.questionIndex]=selected;const answered=state.questionIndex+1;
@@ -722,7 +724,7 @@ app.addEventListener("click", async event => {
   else if(action==="download")await downloadCard();
   else if(action==="share-x"){
     trackShare("x",state.result);
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.result.combination.shareCopy)}&url=${encodeURIComponent(sharedUrl())}`,"_blank","noopener,noreferrer");
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.result.combination.shareCopy)}&url=${encodeURIComponent(sharedUrl())}&via=${X_ACCOUNT}`,"_blank","noopener,noreferrer");
   }
   else if(action==="share-line"){
     trackShare("line",state.result);

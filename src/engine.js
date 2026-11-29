@@ -337,7 +337,7 @@ export function calculateYearFortune(profile, characters = {}, year = FORTUNE_YE
     caution: inner ? inner.caution : "",
     personalized: Boolean(surface && inner),
     summary: `${year}年は${kyusei.annual.name}が年盤の中心。あなたの本命星（${kyusei.main.name}）は${kyusei.flow.palace}に入り、「${kyusei.flow.label}」の1年です。`,
-    shareCopy: `私の${year}年は、表が「${theme.keyword}」で裏が「${tide.keyword}」。勝負の月は${peakMonths.join("・")}月。\n#${year}年の裏運勢 #URASELA #ウラセラ`
+    shareCopy: `私の${year}年は、表が「${theme.keyword}」で裏が「${tide.keyword}」。勝負の月は${peakMonths.join("・")}月。\n#${year}年の裏運勢 #${year}年の運勢 #URASELA #ウラセラ`
   };
 }
 
