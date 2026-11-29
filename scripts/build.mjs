@@ -975,7 +975,7 @@ function studioDocument() {
   const title = "診断コンテンツ制作 URASELA Studio｜法人・クリエイターの方へ";
   const description =
     "URASELAの診断エンジンで、お店・ブランド・活動専用のオリジナル診断コンテンツを制作します。" +
-    "8タイプ診断とシェア画像はライト5万円から、最短7日で公開。16タイプ・計測つきのプランもあります。";
+    "8タイプ診断とシェア画像はライト5万円から、最短7日でお届け。16タイプ・計測つきのプランもあります。";
   // 相談の窓口（STUDIO_CONTACT_URL）が決まるまでは、公開の掲示板などへ誘導せず「準備中」と表示する
   const contactAttrs = studioContactUrl.startsWith("https://") ? ' target="_blank" rel="noopener"' : "";
   const contactButton = (className, label) => studioContactUrl
@@ -1027,7 +1027,7 @@ function studioDocument() {
           <li><b>企画のご提案</b><span>タイプの設計・質問の切り口・結果の見せ方をご提案します。</span></li>
           <li><b>制作</b><span>質問・結果文・デザイン・シェア画像・計測を制作します。</span></li>
           <li><b>確認・修正</b><span>プランに応じた回数まで修正します。</span></li>
-          <li><b>公開・納品</b><span>お客様のサイトへの設置、または設置代行で公開します。</span></li>
+          <li><b>納品</b><span>診断の画面一式と置き方の手順書をお渡しします。設置・公開はお客様ご自身でお願いします。</span></li>
         </ol>
       </section>
       <section class="studio-section studio-honest">
