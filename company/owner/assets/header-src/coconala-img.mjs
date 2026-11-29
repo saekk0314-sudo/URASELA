@@ -35,12 +35,12 @@ const jobs = [
   ["coconala-1.png", page({ title: "シェアしたくなる<br><em>診断コンテンツ</em><br>作ります", sub: "8タイプ診断とシェア画像を、最短7日で。",
     screen: `<small>診断結果</small><div class="ty">ひらめき<br>冒険家タイプ</div>${bars(82, 64, 46)}<div class="btn">結果をシェア</div>`,
     feats: ["8〜16タイプの診断", "結果のシェア画像つき", "スマホで遊べる画面"] })],
-  ["coconala-2.png", page({ title: "占い師さん専用<br><em>無料診断</em>を<br>作ります", sub: "生年月日×質問で「あなたの◯◯タイプ」。<br>結果からLINE登録・鑑定予約へ。",
+  ["coconala-2.png", page({ title: "占い師さん専用<br><em>集客用の診断</em>を<br>作ります", sub: "生年月日×質問で「あなたの◯◯タイプ」。<br>結果から、あなたのLINE公式・鑑定予約へ。",
     screen: `<small>あなたのタイプ</small><div class="ty">月の<br>やすらぎタイプ</div>${bars(70, 88, 52)}<div class="btn">鑑定を予約する</div>`,
     feats: ["生年月日×質問の診断", "LINE・予約への導線", "鑑定スタイルに合わせた言葉"] })],
   ["coconala-3.png", page({ title: "推しとの<br><em>相性診断</em>を<br>作ります", sub: "ご本人の公式企画に。<br>配信・記念日・周年で、ファンと楽しめる。",
     screen: `<small>推しとの相性</small><div class="ty">最高の<br>相棒タイプ</div>${bars(90, 76, 60)}<div class="btn">結果をシェア</div>`,
-    feats: ["ファンが答える質問", "配信で使える結果発表", "記念日に合わせて納品"] })],
+    feats: ["ファンが答える質問", "配信で使える結果発表", "記念日に合わせた納期相談"] })],
 ];
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1220, height: 1240 }, deviceScaleFactor: 1 });
 await pg.route("http://local.test/**", r => r.fulfill({ path: path.join(F, decodeURIComponent(new URL(r.request().url()).pathname)) }));
