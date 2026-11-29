@@ -30,6 +30,15 @@ Claudeのデスクトップアプリには、インストール不要の内蔵�
 3. CEOに「つないだ」と送る → こちらから接続をお願いする画面がMacに出るので、許可する
 4. Macとアプリが起動している間だけ、CEOがMacのブラウザを使える。終わったら、アプリから接続を切れる
 
+### つながらないとき（2026-11-29 に実際に起きた）
+
+CEOの側で「フォルダは一覧にあるが、Macがクラウドのセッションに渡していない（理由は返ってこない）」と出ることがある。よくある原因は次の2つ。**原因は確実ではないので、直しても使えないことがある。**
+
+1. **アプリが古い** → メニューバーの「Claude」→「Check for Updates…」で更新し、アプリを開き直す（起動時にも自動で更新される）
+2. **フォルダの場所** → ホームフォルダ直下の「.」で始まる隠しフォルダの中と、「ライブラリ」の中は使えない。iCloud Drive の中も、Macの中ではライブラリの中に置かれている。Finderでフォルダを選んで ⌘I（情報を見る）→「場所」を確かめ、当てはまるなら、ホームの直下（Finderの「移動」→「ホーム」）に「KYOVEL」を作り、Remote Control の一覧に登録し直す
+
+それでも使えなければ、Mac側で動くセッション（デスクトップアプリの Claude Code、またはAのサイドパネル）に、CEOが用意する頼み方の文面を貼って進める。
+
 まずはAで試し、慣れてからBに進むのがおすすめ。
 
 ## 最初の試し（A-028 承認済み）
@@ -43,3 +52,5 @@ Claudeのデスクトップアプリには、インストール不要の内蔵�
 - [Claude in Chrome をはじめる（Claudeヘルプ）](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)
 - [Claude in Chrome を安全に使う（Claudeヘルプ）](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely)
 - [Claude Code と Chrome の連携（Claude Codeの文書）](https://code.claude.com/docs/en/chrome)
+- [デスクトップアプリ（Claude Codeの文書。更新は Claude → Check for Updates…）](https://code.claude.com/docs/en/desktop)（確認日 2026-11-29）
+- [Claude Desktop のインストール（Claudeヘルプ）](https://support.claude.com/en/articles/10065433-install-claude-desktop)（確認日 2026-11-29）
