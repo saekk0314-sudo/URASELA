@@ -1,8 +1,22 @@
 {
   "_説明": "サイトに出す有料記事・会員・アフィリエイト・お問い合わせのURL。公開してよいものだけを書く（パスワードや個人情報は書かない）。同じ名前の環境変数があれば、そちらが優先される。yearReportUrls は表のキーワード（個人年数1〜9）ごとの記事URL。",
-  "yearReportUrl": "",
-  "yearReportUrls": {},
+  "yearReportUrl": "https://note.com/urasela/m/m003cac6510ba",
+  "yearReportUrls": {
+    "1": "https://note.com/urasela/n/n0a2a72dfb34b",
+    "2": "https://note.com/urasela/n/nbf8165194ca8",
+    "3": "https://note.com/urasela/n/n3e83e6ff70b8",
+    "4": "https://note.com/urasela/n/n48117d95728f",
+    "5": "https://note.com/urasela/n/n2e1ae5f556e2",
+    "6": "https://note.com/urasela/n/nfb884e6e25c9",
+    "7": "https://note.com/urasela/n/n611f9c14619e",
+    "8": "https://note.com/urasela/n/nc237531daf02",
+    "9": "https://note.com/urasela/n/n5690803475c2"
+  },
   "plusUrl": "",
-  "affiliate": { "url": "", "title": "", "text": "" },
+  "affiliate": {
+    "url": "",
+    "title": "",
+    "text": ""
+  },
   "studioContactUrl": ""
 }
