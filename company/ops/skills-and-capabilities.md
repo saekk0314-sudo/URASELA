@@ -39,7 +39,7 @@
 | 計画・承認管理・文書の更新 | READY | このリポジトリと `urasela-hq` の読み書き、プルリクエスト |
 | サイトの開発・テスト・ビルド | READY | Node.js、テスト22件、Playwright（ヘッドレスのChromium） |
 | Web検索 | READY | 検索は使える |
-| 公式ページを開いて読む | READY（許可したサイトだけ） | 2026-11-24 に11サイトを許可（消費者庁・e-Gov法令・国税庁・noteヘルプ・ココナラ・X開発者文書・TikTok開発者文書・Cloudflare文書・Claudeのヘルプと文書・example.com）。noteのヘルプはnote側が自動アクセスを断るので開けない（検索で確認） |
+| 公式ページを開いて読む | READY（許可したサイトだけ） | 2026-11-24 に11サイトを許可（消費者庁・e-Gov法令・国税庁・noteヘルプ・ココナラ・X開発者文書・TikTok開発者文書・Cloudflare文書・Claudeのヘルプと文書・example.com）。noteのヘルプはnote側が自動アクセスを断るので開けない（検索で確認）。2026-11-29 に note.com を追加（公開した記事・マガジンのタイトル・価格・返金設定・中身を確認するため。オーナー承認） |
 | ブラウザでの読み取りテスト | READY | example.com を開いてページの見出し「Example Domain」を読めた |
 | オーナーのChromeを操作する（Claude in Chrome） | BLOCKED（この環境） | オーナーのMacで動く機能。有料プラン（Pro以上）で使えるが、同じ使用量の上限を使う。準備手順は `company/owner/mac-chrome-setup.md`、試しは A-028（Maxへの切り替え後） |
 | Word・Excel・PowerPoint・PDF | READY | python-docx・openpyxl・python-pptx・reportlab・pandoc・LibreOffice・pypdf。日本語フォントあり |
