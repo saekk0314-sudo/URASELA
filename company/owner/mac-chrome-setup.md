@@ -26,7 +26,9 @@ Claudeのデスクトップアプリには、インストール不要の内蔵�
 ## B. CEO（このチャット）から直接動かす方法：Remote Control
 
 1. Claudeのデスクトップアプリ（Mac）を入れて、ログインする
-2. 設定 → Claude Code → Remote Control で、作業用のフォルダを1つ選ぶ（おすすめ：ホームの直下に作った「KYOVEL」フォルダ。ホームフォルダそのものは選べない。iCloudで同期している「デスクトップ」「書類」の中は避ける）
+2. 設定 → Claude Code（または Code）で、**「Let your phone and claude.ai start sessions here」をオン**にし、**そのスイッチのすぐ下の一覧**に作業用のフォルダを1つ追加する（おすすめ：ホームの直下に作った「KYOVEL」フォルダ。ホームフォルダそのものは選べない。iCloudで同期している「デスクトップ」「書類」の中は避ける）
+   - 同じ画面の「Connect new sessions to Remote Control」は別のスイッチ（Macで始めた会話をほかの端末から見るためのもの）。これだけでは足りない
+   - Mac内の Claude Code が **2.1.280 以降** であること。確かめ方：アプリの「Code」タブで、場所を「Local」、フォルダを「KYOVEL」にして `/status` と送り、「Claude Code」の行を見る。古ければ「Claude」→「Check for Updates…」のあと新しいセッションを開く（それでも古ければ、設定 → This computer → System、または 設定 → Desktop app の Release channel を Latest に）
 3. CEOに「つないだ」と送る → こちらから接続をお願いする画面がMacに出るので、許可する
 4. Macとアプリが起動している間だけ、CEOがMacのブラウザを使える。終わったら、アプリから接続を切れる
 
@@ -73,5 +75,6 @@ KYOVEL（屋号）の週次の数字を集めてください。見るだけで�
 - [Claude in Chrome をはじめる（Claudeヘルプ）](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)
 - [Claude in Chrome を安全に使う（Claudeヘルプ）](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely)
 - [Claude Code と Chrome の連携（Claude Codeの文書）](https://code.claude.com/docs/en/chrome)
-- [デスクトップアプリ（Claude Codeの文書。更新は Claude → Check for Updates…）](https://code.claude.com/docs/en/desktop)（確認日 2026-11-29）
+- [デスクトップアプリ（Claude Codeの文書。更新は Claude → Check for Updates…、バージョンは /status）](https://code.claude.com/docs/en/desktop)（確認日 2026-11-29）
+- [自分のコンピュータでスレッドを動かす（Claude Codeの文書。Mac側のスイッチとフォルダの一覧、2.1.280 以降）](https://code.claude.com/docs/en/claude-projects#run-a-thread-on-your-own-computer)（確認日 2026-11-29）
 - [Claude Desktop のインストール（Claudeヘルプ）](https://support.claude.com/en/articles/10065433-install-claude-desktop)（確認日 2026-11-29）
