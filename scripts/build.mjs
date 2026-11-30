@@ -1,8 +1,9 @@
 import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { CHARACTERS, FAQ, FORTUNE_METHODS } from "../src/data.js";
-import { FORTUNE_YEAR } from "../src/engine.js";
+import { CHARACTERS, FAQ, FORTUNE_METHODS, INNER_TIDES } from "../src/data.js";
+import { FORTUNE_YEAR, calculateKyusei } from "../src/engine.js";
 import { LEGAL_PAGES } from "./content.mjs";
+import { KYUSEI_PAGES, PALACE_HINTS } from "./kyusei-pages.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "dist");
@@ -963,6 +964,133 @@ function yearDocument() {
   });
 }
 
+/* ==========================================================
+   本命星（九星気学）別の年運ページ（静的。検索から見つけてもらう入口）
+========================================================== */
+
+// その本命星の人の生年（立春の前に生まれた人は前の年の星になる）と、年運の値をサイトの計算から求める
+function kyuseiYearData(page, year = FORTUNE_YEAR) {
+  const years = [];
+  let sample = null;
+  for (let birthYear = 1930; birthYear <= year - 1; birthYear += 1) {
+    const kyusei = calculateKyusei({ birthdate: `${birthYear}-06-01` }, year);
+    if (kyusei.mainNumber === page.number) {
+      years.push(birthYear);
+      sample = kyusei;
+    }
+  }
+  if (!sample) throw new Error(`本命星 ${page.number} の生まれ年が見つかりません`);
+  const tide = INNER_TIDES[sample.flowPalaceNumber];
+  const hints = PALACE_HINTS[sample.flow.palace];
+  if (!tide || !hints) throw new Error(`本命星 ${page.number} の年運データが足りません`);
+  return {
+    ...page,
+    name: sample.main.name,
+    element: sample.main.element,
+    trait: sample.main.trait,
+    annual: sample.annual.name,
+    palace: sample.flow.palace,
+    label: sample.flow.label,
+    copy: sample.flow.copy,
+    tideKeyword: tide.keyword,
+    tideText: tide.text,
+    hints,
+    years
+  };
+}
+
+const kyuseiPath = page => `${FORTUNE_YEAR}/${page.slug}`;
+
+function kyuseiDocument(page) {
+  const data = kyuseiYearData(page);
+  const others = KYUSEI_PAGES.filter(item => item.number !== page.number).map(item => kyuseiYearData(item));
+  const title = `${data.name}の${FORTUNE_YEAR}年の運勢｜裏のテーマは「${data.tideKeyword}」【無料】｜URASELA`;
+  const description =
+    `${data.name}（${data.reading}）の${FORTUNE_YEAR}年の運勢。年盤で${data.palace}に入る「${data.label}」の1年です。` +
+    `裏のテーマ「${data.tideKeyword}」、生まれ年、過ごし方のヒントを無料で。表のテーマと勝負の月は生年月日で診断できます。`;
+  const magazineUrl = monetization.yearReportUrl;
+  const content = `
+  <div class="site site--dark">
+    <header class="site-header">
+      ${brandLink()}
+      <nav class="desktop-nav">
+        <a href="${FORTUNE_YEAR}/">${FORTUNE_YEAR}年の運勢</a>
+        <a class="nav-cta" href="${FORTUNE_YEAR}/">生年月日で診断する</a>
+      </nav>
+    </header>
+    <main id="main" class="legal-page kyusei-page">
+      <p class="section-kicker">${FORTUNE_YEAR} 本命星別の運勢</p>
+      <h1>${escapeHtml(data.name)}の${FORTUNE_YEAR}年の運勢</h1>
+      <p class="legal-lead">${FORTUNE_YEAR}年は${escapeHtml(data.annual)}が年盤の中心。${escapeHtml(data.name)}は${escapeHtml(data.palace)}に入り、「${escapeHtml(data.label)}」の1年です。</p>
+      <div class="legal-content">
+        <section>
+          <h2>${FORTUNE_YEAR}年の${escapeHtml(data.name)}は「${escapeHtml(data.label)}」</h2>
+          <p>${escapeHtml(data.copy)}です。</p>
+          <p>${escapeHtml(data.trait)}を持つ${escapeHtml(data.name)}にとって、${FORTUNE_YEAR}年は、その持ち味を「${escapeHtml(data.label)}」の流れの中でどう使うかが鍵になります。</p>
+        </section>
+        <section>
+          <h2>裏のテーマは「${escapeHtml(data.tideKeyword)}」</h2>
+          <p>${escapeHtml(data.tideText)}</p>
+          <p>裏のテーマは、心の奥で動いている流れのこと。外に見せる行動（表のテーマ）とは別に、本音の側で起きやすい変化を読みます。</p>
+        </section>
+        <section>
+          <h2>${FORTUNE_YEAR}年の過ごし方のヒント</h2>
+          <ul>${data.hints.map(hint => `<li>${escapeHtml(hint)}</li>`).join("")}</ul>
+        </section>
+        <section>
+          <h2>${escapeHtml(data.name)}の生まれ年</h2>
+          <p>${data.years.map(year => `${year}年`).join("・")}</p>
+          <p>立春（2月4日ごろ）より前に生まれた人は、前の年の本命星になります。正確な本命星は、生年月日で確かめてください。</p>
+        </section>
+        <section>
+          <h2>表のテーマと勝負の月は、生年月日でわかります</h2>
+          <p>同じ${escapeHtml(data.name)}でも、表のテーマ（数秘術の個人年数）と勝負の月は、生年月日によって9通りに分かれます。無料・登録不要で、生年月日はこの端末の中だけで計算し、送信しません。</p>
+        </section>
+      </div>
+      <a class="cta legal-cta" href="${FORTUNE_YEAR}/">生年月日で${FORTUNE_YEAR}年の運勢を見る →</a>
+      ${magazineUrl ? `<p class="kyusei-paid">表のキーワード別の完全版（有料）は、noteで販売しています。→ <a href="${escapeHtml(magazineUrl)}" target="_blank" rel="noopener">${FORTUNE_YEAR}年 表と裏の運勢 完全版（note）</a></p>` : ""}
+      <section class="kyusei-others" aria-label="ほかの本命星">
+        <h2>ほかの本命星の${FORTUNE_YEAR}年</h2>
+        <ul>${others.map(item => `<li><a href="${kyuseiPath(item)}/">${escapeHtml(item.name)}（${escapeHtml(item.label)}・裏のテーマ「${escapeHtml(item.tideKeyword)}」）</a></li>`).join("")}</ul>
+      </section>
+      <p class="legal-updated">※占いは娯楽と自己理解のための参考情報です。未来を断定するものではなく、医療・法律・お金・進学や就職などの判断の代わりにはなりません。<br>※九星気学の計算をもとに、AIを活用して作成しています。</p>
+    </main>
+    ${staticFooter()}
+  </div>`;
+
+  return `<!doctype html>
+<html lang="ja">
+<head>
+${pageHead({
+  title,
+  description,
+  path: kyuseiPath(page),
+  base: "../../",
+  schema: {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${data.name}の${FORTUNE_YEAR}年の運勢`,
+    url: canonical(kyuseiPath(page)),
+    description,
+    inLanguage: "ja",
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "URASELA", item: canonical("") },
+        { "@type": "ListItem", position: 2, name: `${FORTUNE_YEAR}年の運勢`, item: canonical(String(FORTUNE_YEAR)) },
+        { "@type": "ListItem", position: 3, name: data.name, item: canonical(kyuseiPath(page)) }
+      ]
+    }
+  }
+})}
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+${content}
+</body>
+</html>`;
+}
+
 const STUDIO_PLANS = [
   ["モニター（先着3件）", "30,000円", "ライト相当。完成した診断を制作事例として紹介させていただくことが条件です（ココナラとあわせて先着3件）", "7日"],
   ["ライト", "50,000円", "8タイプ・質問10問前後・テンプレートデザイン・結果のシェア画像", "7日"],
@@ -1115,6 +1243,8 @@ for (const entry of [
   "index.html",
   "config.js",
   "sitemap.xml",
+  // Google Search Console の所有権の確認用（A-032。確認後も消さない）
+  "googled0d49b715e56f8c0.html",
   "manifest.webmanifest",
   "sw.js",
   "src",
@@ -1237,6 +1367,13 @@ for (const page of LEGAL_PAGES) {
   await writeOutput(
     `${page.slug}/index.html`,
     legalDocument(page)
+  );
+}
+
+for (const page of KYUSEI_PAGES) {
+  await writeOutput(
+    `${kyuseiPath(page)}/index.html`,
+    kyuseiDocument(page)
   );
 }
 
