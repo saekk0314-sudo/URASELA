@@ -104,6 +104,9 @@ test("本命星別の年運ページ: 9つの星すべてを静的ページに�
     assert.ok(app.includes(`"${page.slug}"`), page.slug);
   }
   assert.match(build, /kyuseiDocument\(page\)/);
+  // 有料版の案内は、本命星別ではないこと・料金はリンク先・保護者の同意を明記する（2026-11-30 法務）
+  assert.match(build, /完全版は本命星別ではなく/);
+  assert.match(build, /保護者の方の同意/);
   assert.match(build, /calculateKyusei/);
 });
 

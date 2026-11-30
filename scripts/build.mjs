@@ -1007,7 +1007,7 @@ function kyuseiDocument(page) {
   const title = `${data.name}の${FORTUNE_YEAR}年の運勢｜裏のテーマは「${data.tideKeyword}」【無料】｜URASELA`;
   const description =
     `${data.name}（${data.reading}）の${FORTUNE_YEAR}年の運勢。年盤で${data.palace}に入る「${data.label}」の1年です。` +
-    `裏のテーマ「${data.tideKeyword}」、生まれ年、過ごし方のヒントを無料で。表のテーマと勝負の月は生年月日で診断できます。`;
+    `裏のテーマ「${data.tideKeyword}」、生まれ年、過ごし方のヒントを無料で。表のテーマと勝負の月も、生年月日で無料診断できます。`;
   const magazineUrl = monetization.yearReportUrl;
   const content = `
   <div class="site site--dark">
@@ -1021,7 +1021,7 @@ function kyuseiDocument(page) {
     <main id="main" class="legal-page kyusei-page">
       <p class="section-kicker">${FORTUNE_YEAR} 本命星別の運勢</p>
       <h1>${escapeHtml(data.name)}の${FORTUNE_YEAR}年の運勢</h1>
-      <p class="legal-lead">${FORTUNE_YEAR}年は${escapeHtml(data.annual)}が年盤の中心。${escapeHtml(data.name)}は${escapeHtml(data.palace)}に入り、「${escapeHtml(data.label)}」の1年です。</p>
+      <p class="legal-lead">九星気学では、${FORTUNE_YEAR}年は${escapeHtml(data.annual)}が年盤の中心。${escapeHtml(data.name)}は${escapeHtml(data.palace)}に入ります。URASELAでは、この1年を「${escapeHtml(data.label)}」と読みます。</p>
       <div class="legal-content">
         <section>
           <h2>${FORTUNE_YEAR}年の${escapeHtml(data.name)}は「${escapeHtml(data.label)}」</h2>
@@ -1048,7 +1048,7 @@ function kyuseiDocument(page) {
         </section>
       </div>
       <a class="cta legal-cta" href="${FORTUNE_YEAR}/">生年月日で${FORTUNE_YEAR}年の運勢を見る →</a>
-      ${magazineUrl ? `<p class="kyusei-paid">表のキーワード別の完全版（有料）は、noteで販売しています。→ <a href="${escapeHtml(magazineUrl)}" target="_blank" rel="noopener">${FORTUNE_YEAR}年 表と裏の運勢 完全版（note）</a></p>` : ""}
+      ${magazineUrl ? `<p class="kyusei-paid">【有料】もっと詳しく読みたい方へ。URASELAの運営者が、noteで「${FORTUNE_YEAR}年 表と裏の運勢 完全版」を販売しています。<br>完全版は本命星別ではなく、表のテーマ（数秘術の個人年数）別の9本です（本命星別の裏のテーマは、9本に共通で入っています）。どの1本があなた向けかは、上のボタンの無料診断で確かめてから選んでください。<br>内容と料金はリンク先で確認できます。未成年の方は、保護者の方の同意を得てからご購入ください。<br>→ <a href="${escapeHtml(magazineUrl)}" target="_blank" rel="noopener">${FORTUNE_YEAR}年 表と裏の運勢 完全版（note・有料）</a></p>` : ""}
       <section class="kyusei-others" aria-label="ほかの本命星">
         <h2>ほかの本命星の${FORTUNE_YEAR}年</h2>
         <ul>${others.map(item => `<li><a href="${kyuseiPath(item)}/">${escapeHtml(item.name)}（${escapeHtml(item.label)}・裏のテーマ「${escapeHtml(item.tideKeyword)}」）</a></li>`).join("")}</ul>
