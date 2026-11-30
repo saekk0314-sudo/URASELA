@@ -38,7 +38,7 @@
 | 財務・経理 | [PL計画](finance/pl-plan.md) ・ [経理規程](finance/accounting-policy.md) ・ [税務カレンダー](finance/tax-calendar.md) ・ [法人化計画](finance/incorporation.md) ・ [勘定科目](finance/accounts.json) ・ [請求書テンプレ](finance/templates/invoice-template.md) |
 | 組織 | [組織図と役割分担](org/org-chart.md) ・ [決裁権限規程](org/authority.md) |
 | 運営 | [会議体と運営リズム](ops/operating-rhythm.md) ・ [コンプライアンス規程](ops/compliance.md) |
-| 企画 | [01 URASELA集客と収益化](projects/01-urasela-monetization.md) ・ [02 URASELA Studio](projects/02-diagnosis-studio.md) ・ [03 実録「AI社長」](projects/03-ai-ceo-media.md) ・ [04 年商5000万円への拡張](projects/04-scale-to-50m.md) |
+| 企画 | [01 URASELA集客と収益化](projects/01-urasela-monetization.md) ・ [02 URASELA Studio](projects/02-diagnosis-studio.md) ・ [03 実録「AI社長」](projects/03-ai-ceo-media.md) ・ [04 年商5000万円への拡張](projects/04-scale-to-50m.md) ・ [06 TikTokの試し](projects/06-tiktok-trial.md) |
 | AI組織 | `.claude/agents/`（strategy・cfo・cmo・sales・cto・legal）・ `.claude/skills/`（weekly-board・monthly-close・owner-approval） |
 
 ## 道具

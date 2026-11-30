@@ -53,13 +53,13 @@ const scenes = s => [
    <div class="kicker">${YEAR}年の${s.name}</div>
    <div class="sub" style="top:390px"><span class="pill">${s.palace}・${s.label}</span></div>
    <div class="sub" style="top:540px;font-size:48px;color:#E7C98F">裏のテーマ</div>
-   <div class="key">${s.keyword}</div>
+   <div class="key"${s.keyword.length >= 5 ? ' style="font-size:160px"' : ""}>${s.keyword}</div>
    <div class="sub" style="top:900px">${s.tideShort}</div>`,
   `<div class="brand">URASELA</div>
    <div class="kicker">表のテーマと勝負の月は</div>
    <div class="big" style="font-size:104px">生年月日で<br><em>無料診断</em></div>
-   <div class="sub" style="top:740px">登録不要。<br>プロフィールのリンクから。</div>
-   <div class="note">※占いは娯楽と自己理解のための参考情報です<br>※九星気学の計算をもとに、AIを活用して作成しています</div>`
+   <div class="sub" style="top:740px">登録不要。<br>urasela.pages.dev/2027/</div>
+   <div class="note">※占いは娯楽と自己理解のための参考情報です<br>※九星気学の計算をもとに、AIを活用して作成しています<br>※入力した生年月日は、ブラウザの外に送りません</div>`
 ];
 
 const b = await chromium.launch();
@@ -77,6 +77,8 @@ for (const s of stars) {
     const warn = await pg.evaluate(() => [...document.querySelectorAll(".brand,.kicker,.big,.sub,.key,.note")]
       .filter(el => { const r = el.getBoundingClientRect(); return r.bottom > 1520 || r.right > 1000; })
       .map(el => el.className));
+    const keyOverlap = await pg.evaluate(() => { const k = document.querySelector(".key"); const subs = [...document.querySelectorAll(".sub")]; if (!k) return false; const kr = k.getBoundingClientRect(); return subs.some(el => { const r = el.getBoundingClientRect(); return r.top < kr.bottom && r.bottom > kr.top; }); });
+    if (keyOverlap) warn.push("key-overlap");
     if (warn.length) console.log("WARN", s.name, i + 1, warn.join(","));
     const file = path.join(OUT, `frame-${s.n}-${i + 1}.png`);
     await pg.locator("#c").screenshot({ path: file });
