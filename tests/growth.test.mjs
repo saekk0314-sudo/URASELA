@@ -90,6 +90,26 @@ test("リニューアル: 年運ページ・Studioページ・有料導線は設
   assert.match(sitemap, /\/studio\//);
 });
 
+test("本命星別の年運ページ: 9つの星すべてを静的ページにし、サイトマップと年運画面からつなぐ", async () => {
+  const { KYUSEI_PAGES, PALACE_HINTS } = await import("../scripts/kyusei-pages.mjs");
+  const [build, app, sitemap] = await Promise.all([source("../scripts/build.mjs"), source("../src/app.js"), source("../sitemap.xml")]);
+  assert.equal(KYUSEI_PAGES.length, 9);
+  assert.deepEqual(KYUSEI_PAGES.map(page => page.number), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.equal(new Set(KYUSEI_PAGES.map(page => page.slug)).size, 9);
+  for (const palace of ["坎宮", "坤宮", "震宮", "巽宮", "中宮", "乾宮", "兌宮", "艮宮", "離宮"]) {
+    assert.equal(PALACE_HINTS[palace]?.length, 3, palace);
+  }
+  for (const page of KYUSEI_PAGES) {
+    assert.ok(sitemap.includes(`https://urasela.pages.dev/2027/${page.slug}/`), page.slug);
+    assert.ok(app.includes(`"${page.slug}"`), page.slug);
+  }
+  assert.match(build, /kyuseiDocument\(page\)/);
+  // 有料版の案内は、本命星別ではないこと・料金はリンク先・保護者の同意を明記する（2026-11-30 法務）
+  assert.match(build, /完全版は本命星別ではなく/);
+  assert.match(build, /保護者の方の同意/);
+  assert.match(build, /calculateKyusei/);
+});
+
 test("料金の方針: 診断は無料のまま、有料コンテンツは任意と明記する", () => {
   const about = LEGAL_PAGES.find(page => page.slug === "about");
   const text = JSON.stringify(about);

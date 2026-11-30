@@ -17,15 +17,15 @@
 | 目標 | **開業12ヶ月目（2027年11月）に年商5000万円ペース（月商417万円以上）**。コミットラインは月利100万円（標準シナリオ）。ビジョンは3年で年商10億円 |
 | 原則 | 手出しゼロ（支出は売上から）・オーナーの稼働は週1時間以内・[CEOの思考法](strategy/ceo-thinking.md) |
 
-## 現在地（2026-11-28 更新）
+## 現在地（2026-11-30 更新・週次経営会議 W49）
 
 | 項目 | 状態 |
 | --- | --- |
-| フェーズ | 0 開業（〜2026-12-31）。**2026-11-28 開業**（開業届・青色申告承認申請書を電子で提出済み） |
-| 今週の山場 | **11/29（日）同時スタート済み**：noteで9本（各480円）と全9タイプセット（1,480円）の販売開始、サイトの年運を本番公開（PR #7 マージ）、X「URASELA公式」開始。残りはココナラの出品3本（[企画02の7章](projects/02-diagnosis-studio.md#coconala-listings)） |
-| 次の山場 | 12月第1週：TikTokで短い動画の試し（A-026）・最初の週次経営会議（11/30） |
-| 数字 | 売上 0円（2026-11-29 noteで販売開始。目標シナリオの12月計画は約0.4万円） |
-| 承認待ち | 1件（A-028：Maxへの切り替え後）＋質問 → [承認キュー](owner/approvals.md) |
+| フェーズ | 0 開業（〜2026-12-31）。**2026-11-28 開業**。ゲート0の残りは「初売上」 |
+| 今週の山場 | **見つけてもらう入口を作る**：Googleへの登録（A-032）・九星別の2027年ページ9つ・TikTokの開始 → [週次レポート W49](reports/weekly/2026-W49.md) |
+| 数字 | 売上 0円（12月計画 約0.4万円の0%）。Googleに載っているのは26ページ中2。SNSのフォロワー0 |
+| 承認待ち | 2件（A-032 Search Console、A-033 Xの予約の任せ方）→ [承認キュー](owner/approvals.md) |
+| 定例の始め方 | 週次は毎週月曜にオーナーが「週次」、月次は毎月3日に「月次」と送る（予約の自動起動は使えないため） |
 | 経営ダッシュボード | [オーナー専用の非公開ページ](https://claude.ai/artifact/8SiCwBeJhWqR9sGh3nz1TJ)（計画・感度分析・承認待ち・ロードマップ・組織。月次決算後にCEOが更新） |
 
 ## 目次
@@ -33,12 +33,12 @@
 | 区分 | 文書 |
 | --- | --- |
 | オーナー向け | [オーナーの仕事](owner/guide.md) ・ [承認キュー](owner/approvals.md) ・ [決裁ログ](owner/decision-log.md) ・ [開業届の下書き](owner/kaigyo-draft.md) |
-| 報告 | [計画改定報告（v2・年商5000万円）](reports/2026-11-23-plan-v2.md) ・ [CEO就任報告（v1）](reports/2026-11-23-ceo-inauguration.md) |
+| 報告 | [週次レポート W49](reports/weekly/2026-W49.md) ・ [計画改定報告（v2・年商5000万円）](reports/2026-11-23-plan-v2.md) ・ [CEO就任報告（v1）](reports/2026-11-23-ceo-inauguration.md) |
 | 戦略 | [CEOの思考法](strategy/ceo-thinking.md) ・ [事業計画書](strategy/business-plan.md) ・ [ロードマップ](strategy/roadmap.md) ・ [KPI設計](strategy/kpi.md) |
 | 財務・経理 | [PL計画](finance/pl-plan.md) ・ [経理規程](finance/accounting-policy.md) ・ [税務カレンダー](finance/tax-calendar.md) ・ [法人化計画](finance/incorporation.md) ・ [勘定科目](finance/accounts.json) ・ [請求書テンプレ](finance/templates/invoice-template.md) |
 | 組織 | [組織図と役割分担](org/org-chart.md) ・ [決裁権限規程](org/authority.md) |
 | 運営 | [会議体と運営リズム](ops/operating-rhythm.md) ・ [コンプライアンス規程](ops/compliance.md) |
-| 企画 | [01 URASELA集客と収益化](projects/01-urasela-monetization.md) ・ [02 URASELA Studio](projects/02-diagnosis-studio.md) ・ [03 実録「AI社長」](projects/03-ai-ceo-media.md) ・ [04 年商5000万円への拡張](projects/04-scale-to-50m.md) |
+| 企画 | [01 URASELA集客と収益化](projects/01-urasela-monetization.md) ・ [02 URASELA Studio](projects/02-diagnosis-studio.md) ・ [03 実録「AI社長」](projects/03-ai-ceo-media.md) ・ [04 年商5000万円への拡張](projects/04-scale-to-50m.md) ・ [06 TikTokの試し](projects/06-tiktok-trial.md) |
 | AI組織 | `.claude/agents/`（strategy・cfo・cmo・sales・cto・legal）・ `.claude/skills/`（weekly-board・monthly-close・owner-approval） |
 
 ## 道具

@@ -490,6 +490,12 @@ function lastSavedResult() {
   try { return JSON.parse(localStorage.getItem("urasela:lastResult")) || null; } catch { return null; }
 }
 
+// 本命星（九星気学）別の年運ページ（静的。scripts/build.mjs が作る）
+const KYUSEI_LINKS = [["ippaku-suisei","一白水星"],["jikoku-dosei","二黒土星"],["sanpeki-mokusei","三碧木星"],["shiroku-mokusei","四緑木星"],["goou-dosei","五黄土星"],["roppaku-kinsei","六白金星"],["shichiseki-kinsei","七赤金星"],["happaku-dosei","八白土星"],["kyushi-kasei","九紫火星"]];
+function kyuseiLinks() {
+  return `<section class="result-section kyusei-links" aria-label="本命星別の${FORTUNE_YEAR}年の運勢"><div class="result-section__title"><span>✦</span><div><small>BY HONMEI STAR</small><h2>本命星別の${FORTUNE_YEAR}年の運勢</h2></div></div><p class="kyusei-links__lead">九星気学の本命星ごとに、${FORTUNE_YEAR}年の裏のテーマと過ごし方のヒントをまとめました。</p><div class="kyusei-link-grid">${KYUSEI_LINKS.map(([slug,name])=>`<a href="${FORTUNE_YEAR}/${slug}/">${name}</a>`).join("")}</div></section>`;
+}
+
 function renderYearPage() {
   state.screen = "year";
   setPageMeta({
@@ -511,7 +517,7 @@ function renderYearPage() {
     </div>` : `<div class="result-body year-body"><section class="result-section year-explain"><div class="result-section__title"><span>?</span><div><small>HOW IT WORKS</small><h2>${FORTUNE_YEAR}年の運勢の読み方</h2></div></div><div class="life-grid"><article><span>表</span><h3>表のテーマ</h3><p>数秘術の個人年数から、外に見せる行動のテーマを読みます。</p></article><article><span>裏</span><h3>裏のテーマ</h3><p>九星気学の${FORTUNE_YEAR}年の年盤（九紫火星が中心）で、あなたの本命星が入る場所から心の奥の流れを読みます。</p></article><article><span>月</span><h3>月ごとのリズム</h3><p>1年を「攻め・追い風・整える・休む」の4つで色分けし、勝負の月を出します。</p></article></div></section></div>`;
   const content = `<section class="year-hero"><div class="year-hero__glow" aria-hidden="true"></div><p class="section-kicker">${FORTUNE_YEAR} FORTUNE</p><h1>${FORTUNE_YEAR}年の<br><strong>表と裏</strong>の運勢</h1><p class="year-hero__lead">九紫火星が中心にめぐる${FORTUNE_YEAR}年。あなたの表のテーマ、裏のテーマ、そして勝負の月を読みます。</p>
       <form id="year-form" class="year-form"><label><span>生年月日</span><input type="date" name="birthdate" required min="1900-01-01" max="${today}" value="${escapeHtml(birthdate)}"></label><button class="cta" type="submit">${FORTUNE_YEAR}年の運勢を見る <span>→</span></button><small>無料・登録不要。生年月日はこの端末の中だけで計算し、送信しません。</small></form>
-    </section>${resultBlock}${footer()}`;
+    </section>${resultBlock}<div class="result-body year-body">${kyuseiLinks()}</div>${footer()}`;
   app.innerHTML = shell(content);
   afterRender("year");
 }

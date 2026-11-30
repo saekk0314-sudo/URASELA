@@ -13,6 +13,7 @@ CEO（AI）が議長。オーナーの作業は「承認・予約・送信」で
 2. `company/owner/approvals.md`（承認待ち）と `company/owner/decision-log.md`（直近の決裁）
 3. 直近の `company/reports/weekly/*.md`
 4. `company/strategy/roadmap.md` の今のフェーズと、`company/finance/pl-plan.md` の今月の計画値（標準シナリオ）
+5. 計測が動いているか：Cloudflare Web Analytics に直近7日の記録があるか、Search Console の登録ページ数。止まっていたら最初に直す
 
 ## 2. 数字を集める
 
