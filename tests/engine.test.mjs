@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import {
   allCombinations, analyzeProfile, buildCombination, calculateAstrology, calculateCompatibility,
   calculateKyusei, calculateNumerology, calculateShichu, calculateYearFortune, decodeSharedResult, encodeSharedResult,
-  FORTUNE_YEAR, shuffleTarot, tarotTraitScores
+  FORTUNE_YEAR, risshunDay, shuffleTarot, tarotTraitScores
 } from "../src/engine.js";
 import { CHARACTERS, QUESTIONS, TAROT } from "../src/data.js";
 
@@ -65,6 +65,26 @@ test("九星気学は本命星と月命星を計算する", () => {
   assert.equal(result.targetYear, 2026);
   assert.match(result.flow.label, /期$/);
   assert.ok(result.flowSummary.includes("年盤"));
+});
+
+test("九星気学と四柱推命の年の境目は、その年の立春の日（2月3〜5日）で決まる", () => {
+  assert.equal(risshunDay(1984), 5);
+  assert.equal(risshunDay(1990), 4);
+  assert.equal(risshunDay(2021), 3);
+  assert.equal(risshunDay(2027), 4);
+  const star = birthdate => calculateKyusei({ ...unknownTimeProfile, birthdate }, 2027).main.name;
+  assert.equal(star("1984-02-04"), "八白土星");
+  assert.equal(star("1984-02-05"), "七赤金星");
+  assert.equal(star("1980-02-04"), "三碧木星");
+  assert.equal(star("1990-02-03"), "二黒土星");
+  assert.equal(star("1990-02-04"), "一白水星");
+  assert.equal(star("2021-02-02"), "七赤金星");
+  assert.equal(star("2021-02-03"), "六白金星");
+  const pillars = birthdate => calculateShichu({ ...unknownTimeProfile, birthdate }).pillars;
+  assert.equal(pillars("1984-02-04").year, "癸亥");
+  assert.equal(pillars("1984-02-04").month, "乙丑");
+  assert.equal(pillars("1984-02-05").year, "甲子");
+  assert.equal(pillars("1984-02-05").month, "丙寅");
 });
 
 test("24回答と5占術を別ロジックでクロスし表・裏・最終結果を必ず返す", () => {
