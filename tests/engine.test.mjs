@@ -76,6 +76,8 @@ test("九星気学と四柱推命の年の境目は、その年の立春の日�
   assert.equal(star("1984-02-04"), "八白土星");
   assert.equal(star("1984-02-05"), "七赤金星");
   assert.equal(star("1980-02-04"), "三碧木星");
+  assert.equal(star("1988-02-03"), "四緑木星");
+  assert.equal(star("1988-02-04"), "三碧木星");
   assert.equal(star("1990-02-03"), "二黒土星");
   assert.equal(star("1990-02-04"), "一白水星");
   assert.equal(star("2021-02-02"), "七赤金星");
