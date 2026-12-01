@@ -77,10 +77,27 @@ function pillarLabel(pillar) {
   return `${STEMS[pillar.stemIndex]}${BRANCHES[pillar.branchIndex]}`;
 }
 
-function solarMonthIndex(month, day) {
+// 立春の日（日本時間）が2月4日でない年。太陽の視黄経が315度になる時刻を天文計算で求めた（1900〜2100年）。
+// 表にない年は2月4日。九星気学の本命星と四柱推命の年柱は、この日から新しい年になる。
+const RISSHUN_FEB5 = new Set([
+  1902, 1903, 1904, 1906, 1907, 1908, 1910, 1911, 1912, 1914, 1915, 1916, 1919, 1920, 1923, 1924, 1927, 1928, 1931,
+  1932, 1935, 1936, 1939, 1940, 1943, 1944, 1947, 1948, 1951, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980, 1984
+]);
+const RISSHUN_FEB3 = new Set([
+  2021, 2025, 2029, 2033, 2037, 2041, 2045, 2049, 2053, 2057, 2058, 2061, 2062, 2065, 2066, 2069, 2070, 2073, 2074,
+  2077, 2078, 2081, 2082, 2085, 2086, 2089, 2090, 2091, 2093, 2094, 2095, 2097, 2098, 2099
+]);
+
+export function risshunDay(year) {
+  return RISSHUN_FEB5.has(year) ? 5 : RISSHUN_FEB3.has(year) ? 3 : 4;
+}
+
+const isBeforeRisshun = (year, month, day) => month < 2 || (month === 2 && day < risshunDay(year));
+
+function solarMonthIndex(month, day, year) {
   const md = month * 100 + day;
   if (md >= 1207 || md < 106) return 11;
-  if (md < 204) return 12;
+  if (md < 200 + risshunDay(year)) return 12;
   if (md < 306) return 1;
   if (md < 405) return 2;
   if (md < 506) return 3;
@@ -95,10 +112,9 @@ function solarMonthIndex(month, day) {
 
 export function calculateShichu(profile) {
   const { year, month, day } = parseDate(profile.birthdate);
-  const beforeRisshun = month < 2 || (month === 2 && day < 4);
-  const pillarYear = beforeRisshun ? year - 1 : year;
+  const pillarYear = isBeforeRisshun(year, month, day) ? year - 1 : year;
   const yearPillar = sexagenary(pillarYear - 4);
-  const monthNumber = solarMonthIndex(month, day);
+  const monthNumber = solarMonthIndex(month, day, year);
   const monthPillar = {
     stemIndex: mod(yearPillar.stemIndex * 2 + monthNumber + 1, 10),
     branchIndex: mod(monthNumber + 1, 12)
@@ -268,12 +284,11 @@ function wrapNine(value) { return mod(value - 1, 9) + 1; }
 
 export function calculateKyusei(profile, targetDate = new Date()) {
   const { year, month, day } = parseDate(profile.birthdate);
-  const beforeRisshun = month < 2 || (month === 2 && day < 4);
-  const solarYear = beforeRisshun ? year - 1 : year;
+  const solarYear = isBeforeRisshun(year, month, day) ? year - 1 : year;
   const mainNumber = wrapNine(11 - digitalRootNine(solarYear));
   const yearBranch = mod(solarYear - 4, 12);
   const startMonthStar = [0,3,6,9].includes(yearBranch) ? 8 : [1,4,7,10].includes(yearBranch) ? 5 : 2;
-  const monthNumber = solarMonthIndex(month, day);
+  const monthNumber = solarMonthIndex(month, day, year);
   const monthStarNumber = wrapNine(startMonthStar - (monthNumber - 1));
   const main = NINE_STARS[mainNumber];
   const monthStar = NINE_STARS[monthStarNumber];
@@ -282,7 +297,7 @@ export function calculateKyusei(profile, targetDate = new Date()) {
   const targetYear = target.getUTCFullYear();
   const targetMonth = target.getUTCMonth() + 1;
   const targetDay = target.getUTCDate();
-  const flowYear = targetMonth < 2 || (targetMonth === 2 && targetDay < 4) ? targetYear - 1 : targetYear;
+  const flowYear = isBeforeRisshun(targetYear, targetMonth, targetDay) ? targetYear - 1 : targetYear;
   const annualNumber = wrapNine(11 - digitalRootNine(flowYear));
   const annual = NINE_STARS[annualNumber];
   const flowPalaceNumber = wrapNine(5 + mainNumber - annualNumber);
