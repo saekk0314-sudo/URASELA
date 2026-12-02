@@ -32,6 +32,18 @@
 
 公開リポジトリに置くため、ほかの事業の名前が出てくる2か所（ceo-orchestration・lead-generation）だけ一般的な書き方に直した。原本は非公開リポジトリの `skills-source/` に保管。
 
+### 1-2. バズ調査から作ったスキル（2026-12-02 追加・オーナーの指示）
+
+オーナーの指示（12/2）で、バズっている投稿を調べ、その特徴を型にしてスキルにした。週次経営会議で、原稿棚に置く1週間分を作るときに使う。投稿・予約・プロフィールの変更はオーナーが行う（CEOとMacのセッションはしない。動画を作るのはCEO）。
+
+| スキル | 主に使う部門 | 調査（分析は公開・個人名なし。生データは非公開リポジトリ `research/2026-12-viral/`） |
+| --- | --- | --- |
+| kyovel-viral-note | マーケ | noteのバズ・人気事例100件 → `company/strategy/research/2026-12-viral-note.md` |
+| kyovel-viral-x | マーケ | XのAI系のバズ投稿 → `company/strategy/research/2026-12-viral-x-ai.md` |
+| kyovel-viral-tiktok | マーケ・制作 | TikTokの宣伝系のバズ、シャドウバンの公式情報 → `company/strategy/research/2026-12-viral-tiktok-promo.md` |
+
+調査は「型の仮説」。自分たちの投稿の数字（オーナーのスクショ）で毎週確かめ、型を入れ替える。3か月ごとに調べ直す。
+
 ## 2. この環境で使える機能（2026-11-24 に確認）
 
 | 業務 | 状態 | 確認したこと |
@@ -39,12 +51,12 @@
 | 計画・承認管理・文書の更新 | READY | このリポジトリと `urasela-hq` の読み書き、プルリクエスト |
 | サイトの開発・テスト・ビルド | READY | Node.js、テスト22件、Playwright（ヘッドレスのChromium） |
 | Web検索 | READY | 検索は使える |
-| 公式ページを開いて読む | READY（許可したサイトだけ） | 2026-11-24 に11サイトを許可（消費者庁・e-Gov法令・国税庁・noteヘルプ・ココナラ・X開発者文書・TikTok開発者文書・Cloudflare文書・Claudeのヘルプと文書・example.com）。noteのヘルプはnote側が自動アクセスを断るので開けない（検索で確認）。2026-11-29 に note.com を追加（公開した記事・マガジンのタイトル・価格・返金設定・中身を確認するため。オーナー承認） |
+| 公式ページを開いて読む | READY（許可したサイトだけ） | 2026-11-24 に11サイトを許可（消費者庁・e-Gov法令・国税庁・noteヘルプ・ココナラ・X開発者文書・TikTok開発者文書・Cloudflare文書・Claudeのヘルプと文書・example.com）。noteのヘルプはnote側が自動アクセスを断るので開けない（検索で確認）。2026-11-29 に note.com を追加（公開した記事・マガジンのタイトル・価格・返金設定・中身を確認するため。オーナー承認）。**2026-12-02 にバズ調査のため15サイトを追加**（Togetter・ねとらぼ・hashout・WEEL・MarkeZine・AdverTimes・PR TIMES・TikTokのヘルプと公式ページ・note公式・自社サイト urasela.pages.dev など。オーナー承認）。**読むときは curl を使う**（WebFetch はこの環境では名前解決に失敗する） |
 | ブラウザでの読み取りテスト | READY | example.com を開いてページの見出し「Example Domain」を読めた |
 | オーナーのChromeを操作する（Claude in Chrome） | BLOCKED（この環境） | オーナーのMacで動く機能。有料プラン（Pro以上）で使えるが、同じ使用量の上限を使う。準備手順は `company/owner/mac-chrome-setup.md`、試しは A-028（Maxへの切り替え後） |
 | Word・Excel・PowerPoint・PDF | READY | python-docx・openpyxl・python-pptx・reportlab・pandoc・LibreOffice・pypdf。日本語フォントあり |
 | 画像（図・アイコン・バナー） | READY | SVG・HTMLを描いて画像に書き出す（例: AI社長ゼロのアイコン） |
-| AIの画像生成・AI動画（人物など） | BLOCKED | 生成サービスの接続なし。必要になったら費用と規約を調べて起案 |
+| AIの画像生成・AI動画（人物など） | READY（オーナーのMacで） | 2026-11-30 から、TikTok for Business の Symphony Creative Studio（無料・AIアバター）をMacのセッションで使う（A-034）。12/2から、CEOは作って保存するまで。投稿はオーナー。自動での操作には規約上の懸念が残る（法務） |
 | 短い動画（文字とスライドの縦型動画） | READY | ffmpeg あり。TikTokの試行（A-026）はこれで作る |
 | 非公開ページ・ダッシュボード | READY | 経営ダッシュボード、原稿棚 |
 | 定期実行・リマインド | READY | 予約実行の仕組みあり。設定は承認を取ってから |
