@@ -17,14 +17,16 @@
 | 目標 | **開業12ヶ月目（2027年11月）に年商5000万円ペース（月商417万円以上）**。コミットラインは月利100万円（標準シナリオ）。ビジョンは3年で年商10億円 |
 | 原則 | 手出しゼロ（支出は売上から）・オーナーの稼働は週1時間以内・[CEOの思考法](strategy/ceo-thinking.md) |
 
-## 現在地（2026-11-30 更新・週次経営会議 W49）
+## 現在地（2026-12-02 更新）
 
 | 項目 | 状態 |
 | --- | --- |
 | フェーズ | 0 開業（〜2026-12-31）。**2026-11-28 開業**。ゲート0の残りは「初売上」 |
-| 今週の山場 | **見つけてもらう入口を作る**：Googleへの登録（A-032）・九星別の2027年ページ9つ・TikTokの開始 → [週次レポート W49](reports/weekly/2026-W49.md) |
-| 数字 | 売上 0円（12月計画 約0.4万円の0%）。Googleに載っているのは26ページ中2。SNSのフォロワー0 |
-| 承認待ち | 2件（A-032 Search Console、A-033 Xの予約の任せ方）→ [承認キュー](owner/approvals.md) |
+| 今週の山場 | **バズっている投稿の型を調べて、発信を作り直す**（noteのバズ100件・XのAI系100件・TikTokの宣伝系100件 → スキル `kyovel-viral-*`）。プロフィールも型に合わせて変える（変更はオーナー） |
+| 運用の変更（12/2） | **CEOとMacのセッションは、投稿もアカウントの操作もしない**（TikTokがシャドウバンを受けたため。オーナーの指示）。毎週月曜の会議で、1週間分を[原稿棚](https://claude.ai/artifact/BPy48yxqzLiodw9GkeMN5f)に置く |
+| 入口 | 本命星別の2027年ページ9つが公開済み（PR #10）。Search Console：所有権の確認とサイトマップの送信が完了（12/1）。立春の判定の修正は PR #11（マージ待ち） |
+| 数字 | 売上 0円（12月計画 約0.4万円の0%）。SNSのフォロワーはほぼ0。TikTokは1本投稿の後にシャドウバン（オーナーの報告） |
+| 承認待ち | 1件（A-035 HeyGenの有料プラン・予備）→ [承認キュー](owner/approvals.md) |
 | 定例の始め方 | 週次は毎週月曜にオーナーが「週次」、月次は毎月3日に「月次」と送る（予約の自動起動は使えないため） |
 | 経営ダッシュボード | [オーナー専用の非公開ページ](https://claude.ai/artifact/8SiCwBeJhWqR9sGh3nz1TJ)（計画・感度分析・承認待ち・ロードマップ・組織。月次決算後にCEOが更新） |
 
@@ -39,7 +41,7 @@
 | 組織 | [組織図と役割分担](org/org-chart.md) ・ [決裁権限規程](org/authority.md) |
 | 運営 | [会議体と運営リズム](ops/operating-rhythm.md) ・ [コンプライアンス規程](ops/compliance.md) |
 | 企画 | [01 URASELA集客と収益化](projects/01-urasela-monetization.md) ・ [02 URASELA Studio](projects/02-diagnosis-studio.md) ・ [03 実録「AI社長」](projects/03-ai-ceo-media.md) ・ [04 年商5000万円への拡張](projects/04-scale-to-50m.md) ・ [06 TikTokの試し](projects/06-tiktok-trial.md) |
-| AI組織 | `.claude/agents/`（strategy・cfo・cmo・sales・cto・legal）・ `.claude/skills/`（weekly-board・monthly-close・owner-approval） |
+| AI組織 | `.claude/agents/`（strategy・cfo・cmo・sales・cto・legal）・ `.claude/skills/`（weekly-board・monthly-close・owner-approval・kyovel-*。発信の型は kyovel-viral-note・kyovel-viral-x・kyovel-viral-tiktok） |
 
 ## 道具
 
